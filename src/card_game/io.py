@@ -23,7 +23,7 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
-import .piano_pitch as pp
+from .piano_pitch import lire_note, detecter_frequence, ajuster_duree, changer_note
 
 try:
     import sounddevice as sd
@@ -135,15 +135,15 @@ class LecteurPartitionThreads:
 
     def _determiner_midi_source(self, signal: np.ndarray, sr: int) -> float:
         if self.note_source is None:
-            freq = pp.detecter_frequence(signal, sr)
+            freq = detecter_frequence(signal, sr)
             return float(__import__("librosa").hz_to_midi(freq))
-        classe, octave = pp.lire_note(self.note_source)
+        classe, octave = lire_note(self.note_source)
         if octave is None:
             raise ValueError("note_source doit préciser l'octave, ex. 'E4'.")
         return float(12 * (octave + 1) + classe)
 
     def _resoudre_midi_cible(self, note: str) -> int:
-        classe, octave = pp.lire_note(note)
+        classe, octave = lire_note(note)
         if octave is None:
             return int(classe + 12 * round((self.midi_source - classe) / 12))
         return int(12 * (octave + 1) + classe)
@@ -180,7 +180,7 @@ class LecteurPartitionThreads:
                         target_sr=self.sr,
                         res_type="soxr_hq",
                     )
-                onde = pp.ajuster_duree(onde, self.sr, duree_cle / 100.0).astype(
+                onde = ajuster_duree(onde, self.sr, duree_cle / 100.0).astype(
                     np.float32
                 )
                 self._cache_notes[cle] = onde
