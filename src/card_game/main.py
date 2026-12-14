@@ -8,6 +8,7 @@ def main() -> None:
     me: Human = Human(last_name="METIVIER", first_name="Nicolas")
     bot: Human = Human(last_name="DOE", first_name="John")
 
+    cards = Game()
     game: AbstractGameRules = Bataille()
 
 

@@ -1,0 +1,14 @@
+{
+    "titre": "Accords et arpège de démonstration",
+    "tempo": 120,
+    "notes": [
+        { "note": "C4", "debut": 0.0, "duree": 2.0, "vel": 0.7 },
+        { "note": "E4", "debut": 0.0, "duree": 2.0, "vel": 0.7 },
+        { "note": "G4", "debut": 0.0, "duree": 2.0, "vel": 0.7 },
+        { "note": "B4", "debut": 0.0, "duree": 2.0, "vel": 0.7 },
+        
+        { "note": "C5", "debut": 2.0, "duree": 0.5, "vel": 0.85 },
+        { "note": "D5", "debut": 2.5, "duree": 0.5, "vel": 0.85 },
+        { "note": "E5", "debut": 3.0, "duree": 1, "vel": 0.9 },
+    ]
+}
