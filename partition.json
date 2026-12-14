@@ -9,6 +9,6 @@
         
         { "note": "C5", "debut": 2.0, "duree": 0.5, "vel": 0.85 },
         { "note": "D5", "debut": 2.5, "duree": 0.5, "vel": 0.85 },
-        { "note": "E5", "debut": 3.0, "duree": 1, "vel": 0.9 },
+        { "note": "E5", "debut": 3.0, "duree": 1, "vel": 0.9 }
     ]
 }
